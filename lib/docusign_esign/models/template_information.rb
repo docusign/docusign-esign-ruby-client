@@ -14,11 +14,15 @@ require 'date'
 module DocuSign_eSign
   class TemplateInformation
     # 
+    attr_accessor :matching_mode
+
+    # 
     attr_accessor :templates
 
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
+        :'matching_mode' => :'matchingMode',
         :'templates' => :'templates'
       }
     end
@@ -26,6 +30,7 @@ module DocuSign_eSign
     # Attribute type mapping.
     def self.swagger_types
       {
+        :'matching_mode' => :'String',
         :'templates' => :'Array<TemplateSummary>'
       }
     end
@@ -37,6 +42,10 @@ module DocuSign_eSign
 
       # convert string to symbol for hash key
       attributes = attributes.each_with_object({}) { |(k, v), h| h[k.to_sym] = v }
+
+      if attributes.has_key?(:'matchingMode')
+        self.matching_mode = attributes[:'matchingMode']
+      end
 
       if attributes.has_key?(:'templates')
         if (value = attributes[:'templates']).is_a?(Array)
@@ -63,6 +72,7 @@ module DocuSign_eSign
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
+          matching_mode == o.matching_mode &&
           templates == o.templates
     end
 
@@ -75,7 +85,7 @@ module DocuSign_eSign
     # Calculates hash code according to all attributes.
     # @return [Fixnum] Hash code
     def hash
-      [templates].hash
+      [matching_mode, templates].hash
     end
 
     # Builds the object from hash
