@@ -3,6 +3,11 @@ All notable changes to this project will be documented in this file.
 
 See [DocuSign Support Center](https://support.docusign.com/en/releasenotes/) for Product Release Notes.
 
+## [v8.0.0] - eSignature API v2.1-26.4.00.02 - 2026-12-10
+### Changed
+- Added support for version v2.1-26.4.00.02 of the DocuSign ESignature API.
+- Updated the SDK release version.
+
 ## [v7.1.0] - eSignature API v2.1-26.3.01.02 - 2026-09-30
 ### Changed
 - Added support for version v2.1-26.3.01.02 of the DocuSign ESignature API.

@@ -20,6 +20,9 @@ module DocuSign_eSign
     attr_accessor :description
 
     # 
+    attr_accessor :mode
+
+    # 
     attr_accessor :name
 
     # 
@@ -42,6 +45,7 @@ module DocuSign_eSign
       {
         :'amount_reference' => :'amountReference',
         :'description' => :'description',
+        :'mode' => :'mode',
         :'name' => :'name',
         :'price_id' => :'priceId',
         :'product_id' => :'productId',
@@ -56,6 +60,7 @@ module DocuSign_eSign
       {
         :'amount_reference' => :'String',
         :'description' => :'String',
+        :'mode' => :'String',
         :'name' => :'String',
         :'price_id' => :'String',
         :'product_id' => :'String',
@@ -79,6 +84,10 @@ module DocuSign_eSign
 
       if attributes.has_key?(:'description')
         self.description = attributes[:'description']
+      end
+
+      if attributes.has_key?(:'mode')
+        self.mode = attributes[:'mode']
       end
 
       if attributes.has_key?(:'name')
@@ -126,6 +135,7 @@ module DocuSign_eSign
       self.class == o.class &&
           amount_reference == o.amount_reference &&
           description == o.description &&
+          mode == o.mode &&
           name == o.name &&
           price_id == o.price_id &&
           product_id == o.product_id &&
@@ -143,7 +153,7 @@ module DocuSign_eSign
     # Calculates hash code according to all attributes.
     # @return [Fixnum] Hash code
     def hash
-      [amount_reference, description, name, price_id, product_id, quantity, type, unit_amount].hash
+      [amount_reference, description, mode, name, price_id, product_id, quantity, type, unit_amount].hash
     end
 
     # Builds the object from hash

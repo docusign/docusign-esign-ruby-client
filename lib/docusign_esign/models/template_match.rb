@@ -14,6 +14,9 @@ require 'date'
 module DocuSign_eSign
   class TemplateMatch
     # 
+    attr_accessor :collapsed
+
+    # 
     attr_accessor :document_end_page
 
     # 
@@ -22,21 +25,43 @@ module DocuSign_eSign
     # 
     attr_accessor :match_percentage
 
+    # 
+    attr_accessor :selected
+
+    # 
+    attr_accessor :template_document_id
+
+    # 
+    attr_accessor :template_end_page
+
+    # 
+    attr_accessor :template_start_page
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
+        :'collapsed' => :'collapsed',
         :'document_end_page' => :'documentEndPage',
         :'document_start_page' => :'documentStartPage',
-        :'match_percentage' => :'matchPercentage'
+        :'match_percentage' => :'matchPercentage',
+        :'selected' => :'selected',
+        :'template_document_id' => :'templateDocumentId',
+        :'template_end_page' => :'templateEndPage',
+        :'template_start_page' => :'templateStartPage'
       }
     end
 
     # Attribute type mapping.
     def self.swagger_types
       {
+        :'collapsed' => :'String',
         :'document_end_page' => :'String',
         :'document_start_page' => :'String',
-        :'match_percentage' => :'String'
+        :'match_percentage' => :'String',
+        :'selected' => :'String',
+        :'template_document_id' => :'String',
+        :'template_end_page' => :'String',
+        :'template_start_page' => :'String'
       }
     end
 
@@ -48,6 +73,10 @@ module DocuSign_eSign
       # convert string to symbol for hash key
       attributes = attributes.each_with_object({}) { |(k, v), h| h[k.to_sym] = v }
 
+      if attributes.has_key?(:'collapsed')
+        self.collapsed = attributes[:'collapsed']
+      end
+
       if attributes.has_key?(:'documentEndPage')
         self.document_end_page = attributes[:'documentEndPage']
       end
@@ -58,6 +87,22 @@ module DocuSign_eSign
 
       if attributes.has_key?(:'matchPercentage')
         self.match_percentage = attributes[:'matchPercentage']
+      end
+
+      if attributes.has_key?(:'selected')
+        self.selected = attributes[:'selected']
+      end
+
+      if attributes.has_key?(:'templateDocumentId')
+        self.template_document_id = attributes[:'templateDocumentId']
+      end
+
+      if attributes.has_key?(:'templateEndPage')
+        self.template_end_page = attributes[:'templateEndPage']
+      end
+
+      if attributes.has_key?(:'templateStartPage')
+        self.template_start_page = attributes[:'templateStartPage']
       end
     end
 
@@ -79,9 +124,14 @@ module DocuSign_eSign
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
+          collapsed == o.collapsed &&
           document_end_page == o.document_end_page &&
           document_start_page == o.document_start_page &&
-          match_percentage == o.match_percentage
+          match_percentage == o.match_percentage &&
+          selected == o.selected &&
+          template_document_id == o.template_document_id &&
+          template_end_page == o.template_end_page &&
+          template_start_page == o.template_start_page
     end
 
     # @see the `==` method
@@ -93,7 +143,7 @@ module DocuSign_eSign
     # Calculates hash code according to all attributes.
     # @return [Fixnum] Hash code
     def hash
-      [document_end_page, document_start_page, match_percentage].hash
+      [collapsed, document_end_page, document_start_page, match_percentage, selected, template_document_id, template_end_page, template_start_page].hash
     end
 
     # Builds the object from hash

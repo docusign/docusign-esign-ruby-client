@@ -17,6 +17,9 @@ module DocuSign_eSign
     attr_accessor :app_id
 
     # 
+    attr_accessor :billing_method
+
+    # 
     attr_accessor :connection_instance_id
 
     # 
@@ -43,10 +46,14 @@ module DocuSign_eSign
     # 
     attr_accessor :tab_role
 
+    # 
+    attr_accessor :version
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
         :'app_id' => :'appId',
+        :'billing_method' => :'billingMethod',
         :'connection_instance_id' => :'connectionInstanceId',
         :'currency' => :'currency',
         :'duration_end' => :'durationEnd',
@@ -55,7 +62,8 @@ module DocuSign_eSign
         :'payment_due_days' => :'paymentDueDays',
         :'payment_methods' => :'paymentMethods',
         :'payment_mode' => :'paymentMode',
-        :'tab_role' => :'tabRole'
+        :'tab_role' => :'tabRole',
+        :'version' => :'version'
       }
     end
 
@@ -63,6 +71,7 @@ module DocuSign_eSign
     def self.swagger_types
       {
         :'app_id' => :'String',
+        :'billing_method' => :'String',
         :'connection_instance_id' => :'String',
         :'currency' => :'String',
         :'duration_end' => :'String',
@@ -71,7 +80,8 @@ module DocuSign_eSign
         :'payment_due_days' => :'String',
         :'payment_methods' => :'Array<String>',
         :'payment_mode' => :'String',
-        :'tab_role' => :'String'
+        :'tab_role' => :'String',
+        :'version' => :'String'
       }
     end
 
@@ -85,6 +95,10 @@ module DocuSign_eSign
 
       if attributes.has_key?(:'appId')
         self.app_id = attributes[:'appId']
+      end
+
+      if attributes.has_key?(:'billingMethod')
+        self.billing_method = attributes[:'billingMethod']
       end
 
       if attributes.has_key?(:'connectionInstanceId')
@@ -126,6 +140,10 @@ module DocuSign_eSign
       if attributes.has_key?(:'tabRole')
         self.tab_role = attributes[:'tabRole']
       end
+
+      if attributes.has_key?(:'version')
+        self.version = attributes[:'version']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -147,6 +165,7 @@ module DocuSign_eSign
       return true if self.equal?(o)
       self.class == o.class &&
           app_id == o.app_id &&
+          billing_method == o.billing_method &&
           connection_instance_id == o.connection_instance_id &&
           currency == o.currency &&
           duration_end == o.duration_end &&
@@ -155,7 +174,8 @@ module DocuSign_eSign
           payment_due_days == o.payment_due_days &&
           payment_methods == o.payment_methods &&
           payment_mode == o.payment_mode &&
-          tab_role == o.tab_role
+          tab_role == o.tab_role &&
+          version == o.version
     end
 
     # @see the `==` method
@@ -167,7 +187,7 @@ module DocuSign_eSign
     # Calculates hash code according to all attributes.
     # @return [Fixnum] Hash code
     def hash
-      [app_id, connection_instance_id, currency, duration_end, duration_start, line_items, payment_due_days, payment_methods, payment_mode, tab_role].hash
+      [app_id, billing_method, connection_instance_id, currency, duration_end, duration_start, line_items, payment_due_days, payment_methods, payment_mode, tab_role, version].hash
     end
 
     # Builds the object from hash

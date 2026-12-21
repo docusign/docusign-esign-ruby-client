@@ -149,6 +149,9 @@ module DocuSign_eSign
     # Sets the maximum width for the page image in pixels. The dpi is recalculated based on this setting.
     attr_accessor :max_width
 
+    # When set to **true**, requests the page image in SVG format instead of PNG, even when vectorized page rendering is not enabled for the account. SVG is returned only when SVG rendering is supported by the current document processing engine; otherwise a PNG image is returned. When **false** or omitted, the default format is used. The format of the returned image is indicated by the `Content-Type` response header (single page) or the `mimeType` property (multiple pages).
+    attr_accessor :prefer_svg
+
     # 
     attr_accessor :show_changes
 
@@ -214,6 +217,9 @@ module DocuSign_eSign
 
     # 
     attr_accessor :nocache
+
+    # When set to **true**, requests the page image in SVG format instead of PNG, even when vectorized page rendering is not enabled for the account. SVG is returned only when SVG rendering is supported by the current document processing engine; otherwise a PNG image is returned. When **false** or omitted, the default format is used. The format of the returned image is indicated by the `Content-Type` response header (single page) or the `mimeType` property (multiple pages).
+    attr_accessor :prefer_svg
 
     # 
     attr_accessor :show_changes
@@ -494,6 +500,9 @@ module DocuSign_eSign
     # The possible values are:  matching_applied - This returns template matching information for the template.
     attr_accessor :include
 
+    # 
+    attr_accessor :matching_mode
+
     def self.default
       @@default ||= ListTemplatesOptions.new
     end
@@ -502,6 +511,9 @@ module DocuSign_eSign
   class ListTemplatesForDocumentOptions
     # 
     attr_accessor :include
+
+    # 
+    attr_accessor :matching_mode
 
     def self.default
       @@default ||= ListTemplatesForDocumentOptions.new
@@ -4383,6 +4395,7 @@ module DocuSign_eSign
       query_params[:'dpi'] = options.dpi if !options.dpi.nil?
       query_params[:'max_height'] = options.max_height if !options.max_height.nil?
       query_params[:'max_width'] = options.max_width if !options.max_width.nil?
+      query_params[:'prefer_svg'] = options.prefer_svg if !options.prefer_svg.nil?
       query_params[:'show_changes'] = options.show_changes if !options.show_changes.nil?
 
       # header parameters
@@ -5440,6 +5453,7 @@ module DocuSign_eSign
       query_params[:'max_height'] = options.max_height if !options.max_height.nil?
       query_params[:'max_width'] = options.max_width if !options.max_width.nil?
       query_params[:'nocache'] = options.nocache if !options.nocache.nil?
+      query_params[:'prefer_svg'] = options.prefer_svg if !options.prefer_svg.nil?
       query_params[:'show_changes'] = options.show_changes if !options.show_changes.nil?
       query_params[:'start_position'] = options.start_position if !options.start_position.nil?
 
@@ -6618,6 +6632,7 @@ module DocuSign_eSign
       # query parameters
       query_params = {}
       query_params[:'include'] = options.include if !options.include.nil?
+      query_params[:'matching_mode'] = options.matching_mode if !options.matching_mode.nil?
 
       # header parameters
       header_params = {}
@@ -6678,6 +6693,7 @@ module DocuSign_eSign
       # query parameters
       query_params = {}
       query_params[:'include'] = options.include if !options.include.nil?
+      query_params[:'matching_mode'] = options.matching_mode if !options.matching_mode.nil?
 
       # header parameters
       header_params = {}

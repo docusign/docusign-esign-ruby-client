@@ -92,10 +92,19 @@ module DocuSign_eSign
     attr_accessor :allow_manage_users_metadata
 
     # 
-    attr_accessor :allow_view_users
+    attr_accessor :allow_reset_passwords
 
     # 
-    attr_accessor :view_only_account_admin_pages
+    attr_accessor :allow_reset_passwords_metadata
+
+    # 
+    attr_accessor :allow_view_all_admin_data
+
+    # 
+    attr_accessor :allow_view_all_admin_data_metadata
+
+    # 
+    attr_accessor :allow_view_users
 
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
@@ -126,8 +135,11 @@ module DocuSign_eSign
         :'allow_manage_stamps_metadata' => :'allowManageStampsMetadata',
         :'allow_manage_users' => :'allowManageUsers',
         :'allow_manage_users_metadata' => :'allowManageUsersMetadata',
-        :'allow_view_users' => :'allowViewUsers',
-        :'view_only_account_admin_pages' => :'viewOnlyAccountAdminPages'
+        :'allow_reset_passwords' => :'allowResetPasswords',
+        :'allow_reset_passwords_metadata' => :'allowResetPasswordsMetadata',
+        :'allow_view_all_admin_data' => :'allowViewAllAdminData',
+        :'allow_view_all_admin_data_metadata' => :'allowViewAllAdminDataMetadata',
+        :'allow_view_users' => :'allowViewUsers'
       }
     end
 
@@ -160,8 +172,11 @@ module DocuSign_eSign
         :'allow_manage_stamps_metadata' => :'SettingsMetadata',
         :'allow_manage_users' => :'String',
         :'allow_manage_users_metadata' => :'SettingsMetadata',
-        :'allow_view_users' => :'String',
-        :'view_only_account_admin_pages' => :'String'
+        :'allow_reset_passwords' => :'String',
+        :'allow_reset_passwords_metadata' => :'SettingsMetadata',
+        :'allow_view_all_admin_data' => :'String',
+        :'allow_view_all_admin_data_metadata' => :'SettingsMetadata',
+        :'allow_view_users' => :'String'
       }
     end
 
@@ -277,12 +292,24 @@ module DocuSign_eSign
         self.allow_manage_users_metadata = attributes[:'allowManageUsersMetadata']
       end
 
-      if attributes.has_key?(:'allowViewUsers')
-        self.allow_view_users = attributes[:'allowViewUsers']
+      if attributes.has_key?(:'allowResetPasswords')
+        self.allow_reset_passwords = attributes[:'allowResetPasswords']
       end
 
-      if attributes.has_key?(:'viewOnlyAccountAdminPages')
-        self.view_only_account_admin_pages = attributes[:'viewOnlyAccountAdminPages']
+      if attributes.has_key?(:'allowResetPasswordsMetadata')
+        self.allow_reset_passwords_metadata = attributes[:'allowResetPasswordsMetadata']
+      end
+
+      if attributes.has_key?(:'allowViewAllAdminData')
+        self.allow_view_all_admin_data = attributes[:'allowViewAllAdminData']
+      end
+
+      if attributes.has_key?(:'allowViewAllAdminDataMetadata')
+        self.allow_view_all_admin_data_metadata = attributes[:'allowViewAllAdminDataMetadata']
+      end
+
+      if attributes.has_key?(:'allowViewUsers')
+        self.allow_view_users = attributes[:'allowViewUsers']
       end
     end
 
@@ -330,8 +357,11 @@ module DocuSign_eSign
           allow_manage_stamps_metadata == o.allow_manage_stamps_metadata &&
           allow_manage_users == o.allow_manage_users &&
           allow_manage_users_metadata == o.allow_manage_users_metadata &&
-          allow_view_users == o.allow_view_users &&
-          view_only_account_admin_pages == o.view_only_account_admin_pages
+          allow_reset_passwords == o.allow_reset_passwords &&
+          allow_reset_passwords_metadata == o.allow_reset_passwords_metadata &&
+          allow_view_all_admin_data == o.allow_view_all_admin_data &&
+          allow_view_all_admin_data_metadata == o.allow_view_all_admin_data_metadata &&
+          allow_view_users == o.allow_view_users
     end
 
     # @see the `==` method
@@ -343,7 +373,7 @@ module DocuSign_eSign
     # Calculates hash code according to all attributes.
     # @return [Fixnum] Hash code
     def hash
-      [allow_manage_account_security_settings, allow_manage_account_security_settings_metadata, allow_manage_account_settings, allow_manage_account_settings_metadata, allow_manage_admins, allow_manage_admins_metadata, allow_manage_connect, allow_manage_connect_metadata, allow_manage_document_retention, allow_manage_document_retention_metadata, allow_manage_envelope_transfer, allow_manage_envelope_transfer_metadata, allow_manage_groups_but_not_users, allow_manage_groups_but_not_users_metadata, allow_manage_joint_agreements, allow_manage_joint_agreements_metadata, allow_manage_reporting, allow_manage_reporting_metadata, allow_manage_sharing, allow_manage_sharing_metadata, allow_manage_signing_groups, allow_manage_signing_groups_metadata, allow_manage_stamps, allow_manage_stamps_metadata, allow_manage_users, allow_manage_users_metadata, allow_view_users, view_only_account_admin_pages].hash
+      [allow_manage_account_security_settings, allow_manage_account_security_settings_metadata, allow_manage_account_settings, allow_manage_account_settings_metadata, allow_manage_admins, allow_manage_admins_metadata, allow_manage_connect, allow_manage_connect_metadata, allow_manage_document_retention, allow_manage_document_retention_metadata, allow_manage_envelope_transfer, allow_manage_envelope_transfer_metadata, allow_manage_groups_but_not_users, allow_manage_groups_but_not_users_metadata, allow_manage_joint_agreements, allow_manage_joint_agreements_metadata, allow_manage_reporting, allow_manage_reporting_metadata, allow_manage_sharing, allow_manage_sharing_metadata, allow_manage_signing_groups, allow_manage_signing_groups_metadata, allow_manage_stamps, allow_manage_stamps_metadata, allow_manage_users, allow_manage_users_metadata, allow_reset_passwords, allow_reset_passwords_metadata, allow_view_all_admin_data, allow_view_all_admin_data_metadata, allow_view_users].hash
     end
 
     # Builds the object from hash

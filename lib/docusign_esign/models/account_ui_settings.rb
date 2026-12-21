@@ -99,6 +99,12 @@ module DocuSign_eSign
     attr_accessor :hide_use_a_template_metadata
 
     # 
+    attr_accessor :is_network_config_custodian
+
+    # 
+    attr_accessor :is_network_config_custodian_metadata
+
+    # 
     attr_accessor :order_based_recipient_id_generation
 
     # 
@@ -153,6 +159,8 @@ module DocuSign_eSign
         :'hide_use_a_template_in_prepare' => :'hideUseATemplateInPrepare',
         :'hide_use_a_template_in_prepare_metadata' => :'hideUseATemplateInPrepareMetadata',
         :'hide_use_a_template_metadata' => :'hideUseATemplateMetadata',
+        :'is_network_config_custodian' => :'isNetworkConfigCustodian',
+        :'is_network_config_custodian_metadata' => :'isNetworkConfigCustodianMetadata',
         :'order_based_recipient_id_generation' => :'orderBasedRecipientIdGeneration',
         :'order_based_recipient_id_generation_metadata' => :'orderBasedRecipientIdGenerationMetadata',
         :'remove_envelope_forwarding' => :'removeEnvelopeForwarding',
@@ -195,6 +203,8 @@ module DocuSign_eSign
         :'hide_use_a_template_in_prepare' => :'String',
         :'hide_use_a_template_in_prepare_metadata' => :'SettingsMetadata',
         :'hide_use_a_template_metadata' => :'SettingsMetadata',
+        :'is_network_config_custodian' => :'String',
+        :'is_network_config_custodian_metadata' => :'SettingsMetadata',
         :'order_based_recipient_id_generation' => :'String',
         :'order_based_recipient_id_generation_metadata' => :'SettingsMetadata',
         :'remove_envelope_forwarding' => :'String',
@@ -326,6 +336,14 @@ module DocuSign_eSign
         self.hide_use_a_template_metadata = attributes[:'hideUseATemplateMetadata']
       end
 
+      if attributes.has_key?(:'isNetworkConfigCustodian')
+        self.is_network_config_custodian = attributes[:'isNetworkConfigCustodian']
+      end
+
+      if attributes.has_key?(:'isNetworkConfigCustodianMetadata')
+        self.is_network_config_custodian_metadata = attributes[:'isNetworkConfigCustodianMetadata']
+      end
+
       if attributes.has_key?(:'orderBasedRecipientIdGeneration')
         self.order_based_recipient_id_generation = attributes[:'orderBasedRecipientIdGeneration']
       end
@@ -405,6 +423,8 @@ module DocuSign_eSign
           hide_use_a_template_in_prepare == o.hide_use_a_template_in_prepare &&
           hide_use_a_template_in_prepare_metadata == o.hide_use_a_template_in_prepare_metadata &&
           hide_use_a_template_metadata == o.hide_use_a_template_metadata &&
+          is_network_config_custodian == o.is_network_config_custodian &&
+          is_network_config_custodian_metadata == o.is_network_config_custodian_metadata &&
           order_based_recipient_id_generation == o.order_based_recipient_id_generation &&
           order_based_recipient_id_generation_metadata == o.order_based_recipient_id_generation_metadata &&
           remove_envelope_forwarding == o.remove_envelope_forwarding &&
@@ -424,7 +444,7 @@ module DocuSign_eSign
     # Calculates hash code according to all attributes.
     # @return [Fixnum] Hash code
     def hash
-      [admin_message, allow_users_to_edit_shared_access, allow_users_to_edit_shared_access_metadata, ask_an_admin, clickwrap_schema_version, clickwrap_schema_version_metadata, disable_web_app_access, disable_web_app_access_metadata, enable_admin_message, enable_admin_message_metadata, enable_easy_sign_can_use_multi_template_apply, enable_easy_sign_can_use_multi_template_apply_metadata, enable_easy_sign_template_upload, enable_easy_sign_template_upload_metadata, enable_envelope_copy_with_data, enable_envelope_copy_with_data_metadata, enable_envelope_types, enable_envelope_types_metadata, enable_legacy_sendflow_link, enable_legacy_sendflow_link_metadata, has_external_linked_accounts, has_external_linked_accounts_metadata, hide_send_an_envelope, hide_send_an_envelope_metadata, hide_use_a_template, hide_use_a_template_in_prepare, hide_use_a_template_in_prepare_metadata, hide_use_a_template_metadata, order_based_recipient_id_generation, order_based_recipient_id_generation_metadata, remove_envelope_forwarding, remove_envelope_forwarding_metadata, should_redact_access_code, should_redact_access_code_metadata, upload_new_image_to_sign_or_initial, upload_new_image_to_sign_or_initial_metadata].hash
+      [admin_message, allow_users_to_edit_shared_access, allow_users_to_edit_shared_access_metadata, ask_an_admin, clickwrap_schema_version, clickwrap_schema_version_metadata, disable_web_app_access, disable_web_app_access_metadata, enable_admin_message, enable_admin_message_metadata, enable_easy_sign_can_use_multi_template_apply, enable_easy_sign_can_use_multi_template_apply_metadata, enable_easy_sign_template_upload, enable_easy_sign_template_upload_metadata, enable_envelope_copy_with_data, enable_envelope_copy_with_data_metadata, enable_envelope_types, enable_envelope_types_metadata, enable_legacy_sendflow_link, enable_legacy_sendflow_link_metadata, has_external_linked_accounts, has_external_linked_accounts_metadata, hide_send_an_envelope, hide_send_an_envelope_metadata, hide_use_a_template, hide_use_a_template_in_prepare, hide_use_a_template_in_prepare_metadata, hide_use_a_template_metadata, is_network_config_custodian, is_network_config_custodian_metadata, order_based_recipient_id_generation, order_based_recipient_id_generation_metadata, remove_envelope_forwarding, remove_envelope_forwarding_metadata, should_redact_access_code, should_redact_access_code_metadata, upload_new_image_to_sign_or_initial, upload_new_image_to_sign_or_initial_metadata].hash
     end
 
     # Builds the object from hash

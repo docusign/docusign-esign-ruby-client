@@ -59,6 +59,9 @@ module DocuSign_eSign
     # 
     attr_accessor :max_width
 
+    # When set to **true**, requests the page image in SVG format instead of PNG, even when vectorized page rendering is not enabled for the account. SVG is returned only when SVG rendering is supported by the current document processing engine; otherwise a PNG image is returned. When **false** or omitted, the default format is used. The format of the returned image is indicated by the `Content-Type` response header (single page) or the `mimeType` property (multiple pages).
+    attr_accessor :prefer_svg
+
     # 
     attr_accessor :show_changes
 
@@ -91,6 +94,9 @@ module DocuSign_eSign
 
     # 
     attr_accessor :nocache
+
+    # When set to **true**, requests the page image in SVG format instead of PNG, even when vectorized page rendering is not enabled for the account. SVG is returned only when SVG rendering is supported by the current document processing engine; otherwise a PNG image is returned. When **false** or omitted, the default format is used. The format of the returned image is indicated by the `Content-Type` response header (single page) or the `mimeType` property (multiple pages).
+    attr_accessor :prefer_svg
 
     # 
     attr_accessor :show_changes
@@ -1503,108 +1509,6 @@ module DocuSign_eSign
       return data, status_code, headers
     end
 
-    # Gets completion rate for the template
-    # 
-    # @param account_id The external account number (int) or account ID Guid.
-    # @param template_id The ID of the template being accessed.
-    # @return [TemplateCompletionRateResponse]
-    def get_completion_rate_for_template(account_id, template_id)
-      data, _status_code, _headers = get_completion_rate_for_template_with_http_info(account_id, template_id)
-      return data
-    end
-
-    # Gets completion rate for the template
-    # 
-    # @param account_id The external account number (int) or account ID Guid.
-    # @param template_id The ID of the template being accessed.
-    # @return [Array<(TemplateCompletionRateResponse, Fixnum, Hash)>] TemplateCompletionRateResponse data, response status code and response headers
-    def get_completion_rate_for_template_with_http_info(account_id, template_id)
-      if @api_client.config.debugging
-        @api_client.config.logger.debug "Calling API: TemplatesApi.get_completion_rate_for_template ..."
-      end
-      # verify the required parameter 'account_id' is set
-      fail ArgumentError, "Missing the required parameter 'account_id' when calling TemplatesApi.get_completion_rate_for_template" if account_id.nil?
-      # verify the required parameter 'template_id' is set
-      fail ArgumentError, "Missing the required parameter 'template_id' when calling TemplatesApi.get_completion_rate_for_template" if template_id.nil?
-      # resource path
-      local_var_path = "/v2.1/accounts/{accountId}/templates/{templateId}/insights/completionRate".sub('{format}','json').sub('{' + 'accountId' + '}', account_id.to_s).sub('{' + 'templateId' + '}', template_id.to_s)
-
-      # query parameters
-      query_params = {}
-
-      # header parameters
-      header_params = {}
-      # HTTP header 'Accept' (if needed)
-      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
-
-      # form parameters
-      form_params = {}
-
-      # http body (model)
-      post_body = nil
-      auth_names = []
-      data, status_code, headers = @api_client.call_api(:GET, local_var_path,
-        :header_params => header_params,
-        :query_params => query_params,
-        :form_params => form_params,
-        :body => post_body,
-        :auth_names => auth_names,
-        :return_type => 'TemplateCompletionRateResponse')
-      if @api_client.config.debugging
-        @api_client.config.logger.debug "API called: TemplatesApi#get_completion_rate_for_template\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
-      end
-      return data, status_code, headers
-    end
-
-    # Gets completion rate for the user
-    # 
-    # @param account_id The external account number (int) or account ID Guid.
-    # @return [UserCompletionRateResponse]
-    def get_completion_rate_for_template_owner(account_id)
-      data, _status_code, _headers = get_completion_rate_for_template_owner_with_http_info(account_id)
-      return data
-    end
-
-    # Gets completion rate for the user
-    # 
-    # @param account_id The external account number (int) or account ID Guid.
-    # @return [Array<(UserCompletionRateResponse, Fixnum, Hash)>] UserCompletionRateResponse data, response status code and response headers
-    def get_completion_rate_for_template_owner_with_http_info(account_id)
-      if @api_client.config.debugging
-        @api_client.config.logger.debug "Calling API: TemplatesApi.get_completion_rate_for_template_owner ..."
-      end
-      # verify the required parameter 'account_id' is set
-      fail ArgumentError, "Missing the required parameter 'account_id' when calling TemplatesApi.get_completion_rate_for_template_owner" if account_id.nil?
-      # resource path
-      local_var_path = "/v2.1/accounts/{accountId}/templates/insights/completionRate".sub('{format}','json').sub('{' + 'accountId' + '}', account_id.to_s)
-
-      # query parameters
-      query_params = {}
-
-      # header parameters
-      header_params = {}
-      # HTTP header 'Accept' (if needed)
-      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
-
-      # form parameters
-      form_params = {}
-
-      # http body (model)
-      post_body = nil
-      auth_names = []
-      data, status_code, headers = @api_client.call_api(:GET, local_var_path,
-        :header_params => header_params,
-        :query_params => query_params,
-        :form_params => form_params,
-        :body => post_body,
-        :auth_names => auth_names,
-        :return_type => 'UserCompletionRateResponse')
-      if @api_client.config.debugging
-        @api_client.config.logger.debug "API called: TemplatesApi#get_completion_rate_for_template_owner\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
-      end
-      return data, status_code, headers
-    end
-
     # Gets PDF documents from a template.
     # Retrieves one or more PDF documents from the specified template.  You can specify the ID of the document to retrieve or can specify `combined` to retrieve all documents in the template as one pdf.
     # @param account_id The external account number (int) or account ID Guid.
@@ -1708,6 +1612,7 @@ module DocuSign_eSign
       query_params[:'dpi'] = options.dpi if !options.dpi.nil?
       query_params[:'max_height'] = options.max_height if !options.max_height.nil?
       query_params[:'max_width'] = options.max_width if !options.max_width.nil?
+      query_params[:'prefer_svg'] = options.prefer_svg if !options.prefer_svg.nil?
       query_params[:'show_changes'] = options.show_changes if !options.show_changes.nil?
 
       # header parameters
@@ -2000,6 +1905,7 @@ module DocuSign_eSign
       query_params[:'max_height'] = options.max_height if !options.max_height.nil?
       query_params[:'max_width'] = options.max_width if !options.max_width.nil?
       query_params[:'nocache'] = options.nocache if !options.nocache.nil?
+      query_params[:'prefer_svg'] = options.prefer_svg if !options.prefer_svg.nil?
       query_params[:'show_changes'] = options.show_changes if !options.show_changes.nil?
       query_params[:'start_position'] = options.start_position if !options.start_position.nil?
 
